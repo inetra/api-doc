@@ -1,10 +1,8 @@
----
 title: User Data API
 quotes language: french
 version: 1.13.4
 server-version: 1.13
 status: согласован
----
 
 # Общее описание
 
@@ -65,7 +63,7 @@ status: согласован
 
 [Unix-time]: https://ru.wikipedia.org/wiki/UNIX-время
 
-## Фильтр элементов <a id="filter-syntax"></a>
+## Фильтр элементов [filter-syntax]
 
 При выборке элементов используется понятие фильтра элементов. Фильтр — это выражение, определяющее критерии отбора элементов. Если фильтр не указан, в выборку попадают все элементы.
 
@@ -87,7 +85,7 @@ status: согласован
 
 Оператор равенства для единичных атрибутов позволяет сокращать запись для огранизации множественных выборок, указывая имя атрибута один раз (ср. с оператором `IN` в SQL)
 
-### Операторы над множественными атрибутами <a id="multivalue-operators"></a> ##
+### Операторы над множественными атрибутами [multivalue-operators] ##
 
 Для множественных атрибутов операции равносильны работе со множествами, при этом правый операнд трактуется как множество, состоящее из перечисленных через запятую элементов.
 
@@ -226,7 +224,7 @@ status: согласован
 
 Для ограничений можно провести аналогию с хранением данных в файловой системе.  Допустим, в файловой системе создан отдельный логический раздел D, который ограничен объемом хранения данных в 10Гб. Пользователь может заполнить все свободное место на логическом разделе D, но не сможет превысить ограничение, несмотря на то, что логический раздел D представляет только часть физического диска, суммарный объем которого может быть значительно больше 10Гб.
 
-## Алгоритм слияния элементов <a id="merge-data"></a>
+## Алгоритм слияния элементов [merge-data]
 
 При объединении учетных записей необходимо также произвести слияние элементов пользовательских данных. Для слияния элементов используется следующий алгоритм:
 
@@ -460,7 +458,7 @@ API работает по протоколу HTTPS (передаваемые д�
 - `201` — элемент создан;
 - `489` — превышено ограничение по использованию ресурсов.
 
-## delete — удаление дочерних элементов <a id="m-delete"></a>
+## delete — удаление дочерних элементов [m-delete]
 
 Дополнительные параметры:
 
@@ -751,7 +749,7 @@ API работает по протоколу HTTPS (передаваемые д�
 	  optional int64 mtime = 5 [(mandatory) = true, (read_only) = true];
 	}
 
-## device — устройство <a id="class-device"></a>
+## device — устройство [class-device]
 
 	message DeviceClass {
 	  option (class_name) = "device";
@@ -784,7 +782,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-devices] использования класса
 
-## application — приложение <a id="class-application"></a>
+## application — приложение [class-application]
 
 	message ApplicationClass {
 	  option (class_name) = "application";
@@ -801,7 +799,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-application] использования класса
 
-## catalogue_item — элемент каталога <a id="class-catalogue-item"></a>
+## catalogue_item — элемент каталога [class-catalogue-item]
 
 	message CatalogueItemClass {
 	  option (class_name) = "catalogue_item";
@@ -814,7 +812,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-catalogue_item] использования класса
 
-## action — действие <a id="class-action"></a>
+## action — действие [class-action]
 
 	message ActionClass {
 	  option (class_name) = "action";
@@ -825,7 +823,7 @@ Eltex NV100/101   | 6
 	  optional string application_id = 109;
 	}
 
-## time_limited_playback — воспроизведение медиа, ограниченного во времени <a id="class-time-limited-playback"></a>
+## time_limited_playback — воспроизведение медиа, ограниченного во времени [class-time-limited-playback]
 
 	message TimeLimitedPlaybackClass {
 	  option (class_name) = "time_limited_playback";
@@ -836,7 +834,7 @@ Eltex NV100/101   | 6
 	  optional bool playback_stopped = 111 [(mandatory) = true];
 	}
 
-## bookmark — закладка <a id="class-bookmark"></a>
+## bookmark — закладка [class-bookmark]
 
 	message Bookmark {
 	  option (class_name) = "bookmark";
@@ -849,7 +847,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-bookmark] использования класса
 
-## location — геолокация <a id="class-location"></a>
+## location — геолокация [class-location]
 
 	message Location {
 	  option (class_name) = "location";
@@ -866,7 +864,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-location] использования класса
 
-## subscription — подписка <a id="class-subscription"></a>
+## subscription — подписка [class-subscription]
 
 	enum EventType {
 	  // Событие от редакции
@@ -883,7 +881,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-subscription] использования класса
 
-## storage_constraint — политика хранения элемента <a id="class-storage-constraint"></a>
+## storage_constraint — политика хранения элемента [class-storage-constraint]
 
 	message StorageConstraint {
 	  option (class_name) = "storage_constraint";
@@ -893,7 +891,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-storage-constraint] использования класса
 
-## credential — секретная фраза: PIN–код, пароль, токен <a id="class-credential"></a>
+## credential — секретная фраза: PIN–код, пароль, токен [class-credential]
 
 	message Credential {
 	  option (class_name) = "credential";
@@ -903,7 +901,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-credential] использования класса
 
-## application_reference — ссылка на установку приложения <a id="class-application-reference"></a>
+## application_reference — ссылка на установку приложения [class-application-reference]
 
 	message ApplicationReference {
 	  option (class_name) = "application_reference";
@@ -913,7 +911,7 @@ Eltex NV100/101   | 6
 
 [Пример][usage-credential] использования класса
 
-## purchase — покупка пользователя <a id="class-purchase"></a>
+## purchase — покупка пользователя [class-purchase]
 
 	message Purchase {
 	  option (class_name) = "purchase";
@@ -986,7 +984,7 @@ Eltex NV100/101   | 6
 
 **ВАЖНО**: использование объявленных классов и рекомендуемой иерархии не по назначению может иметь негативные последствия при объединении данных пользователя. Если сценарий использования класса (-ов), не описан в данной документации, то необходимо обратиться к инженеру, сопровождающему документацию.
 
-## /devices <a id="usage-devices"></a>
+## /devices [usage-devices]
 
 Хранит устройства пользователя. Может использоваться для организации проталкивающих уведомлений на устройства пользователя.
 
@@ -994,7 +992,7 @@ Eltex NV100/101   | 6
 
 В качестве идентификаторов элементов выступают идентификаторы устройств.
 
-## /applications <a id="usage-application"></a>
+## /applications [usage-application]
 
 Хранит приложения пользователя для указания их, например, в списке истории просмотра фильмов.
 
@@ -1002,7 +1000,7 @@ Eltex NV100/101   | 6
 
 В качестве идентификаторов элементов выступают идентификаторы экземпляра инсталляции программы.
 
-## /history/playback/rips <a id="usage-catalogue_item"></a>
+## /history/playback/rips [usage-catalogue_item]
 
 Хранит историю воспроизведения рипов фильмов. Используется для удобства продолжения просмотра.
 
@@ -1012,6 +1010,16 @@ Eltex NV100/101   | 6
 
 - `catalogue_item_id` — идентификатор карточки афиши (элемента каталога), `CatalogueItem::id` из Films API
 - `catalogue_id` — идентификатор афиши (сервиса фильмов из Registry API)
+
+Особенности:
+
+- Клиент обновляет позицию периодически во время просмотра (рекомендуется раз в 15 секунд)
+  и при паузе/выходе (`playback_stopped = true`).
+- Запись через `modify` для путей истории (`/history/playback/rips` и `/history/playback/telecasts`)
+  на сервере применяется отложенно: клиенту ответ
+  возвращается сразу, фактическое сохранение выполняет фоновый обработчик. Между
+  запросами сохраняется только последняя позиция — промежуточные не нужны.
+- Записи, не обновлявшиеся дольше срока хранения (по умолчанию 90 дней), удаляются.
 
 ## /history/playback/channels
 
@@ -1030,7 +1038,7 @@ Eltex NV100/101   | 6
 
 [media-guide-ref]: media-guide.md
 
-## /history/locations <a id="usage-location"></a>
+## /history/locations [usage-location]
 
 Хранит историю определения геолокации пользователя.
 
@@ -1038,7 +1046,7 @@ Eltex NV100/101   | 6
 
 Используется сервером для таргетирования проталкивающих уведомлений по абонентам операторов и территориям. Создание идентификаторов элементов следует производить на стороне сервера.
 
-## /history/playback/telecasts <a id="usage-history-telecasts"></a>
+## /history/playback/telecasts [usage-history-telecasts]
 
 Хранит историю просмотров выпусков передач. Используется для удобства продолжения просмотра.
 
@@ -1061,7 +1069,7 @@ Eltex NV100/101   | 6
 
 Если для канала с названием удалось определить идентификатор, то необходимо удалить существующий элемент и добавить новый с определенным идентификатором.
 
-## /bookmarks/playlists <a id="usage-bookmark"></a>
+## /bookmarks/playlists [usage-bookmark]
 
 Хранит закладки на пользовательские списки воспроизведения.
 
@@ -1069,7 +1077,7 @@ Eltex NV100/101   | 6
 
 Создание идентификаторов элементов следует производить на стороне сервера.
 
-## /subscriptions/catalogue <a id="usage-subscription"></a>
+## /subscriptions/catalogue [usage-subscription]
 
 Хранит подписки пользователя на события медийного каталога.
 
@@ -1085,7 +1093,7 @@ Eltex NV100/101   | 6
 
 Отказ от подписки осуществляется удалением элемента с описанием подписки.
 
-## /cloud/telecasts <a id="usage-storage-constraint"></a>
+## /cloud/telecasts [usage-storage-constraint]
 
 Хранит список выпусков телепередач из личного архива пользователя.
 
@@ -1102,7 +1110,7 @@ Eltex NV100/101   | 6
 - трансляция выпуска передачи завершилась, отсутствует запись для данного выпуска
 - не ведется запись на канале, на котором выходит выпуск телепередачи
 
-## /credentials/parental_control <a id="usage-credential"></a>
+## /credentials/parental_control [usage-credential]
 
 Хранит список PIN–кодов родительского контроля.
 
@@ -1123,7 +1131,7 @@ Eltex NV100/101   | 6
 
 Рекомендуется хранить не более одного PIN–кода, привязанного к конкретной установке, т.е. при добавлении нового PIN–кода необходимо удалить старый.
 
-## /purchases <a id="usage-purchases"></a>
+## /purchases [usage-purchases]
 
 Хранит информацию о покупках, выполненных пользователем во внешних платежных системах.
 
@@ -1291,29 +1299,3 @@ Eltex NV100/101   | 6
 ## Изменения в версии 1.13.4
 
 - Уточнен формат времени для атрибутов `ctime`, `mtime`
-
-[class-action]: #class-action
-[class-application]: #class-application
-[class-application-reference]: #class-application-reference
-[class-bookmark]: #class-bookmark
-[class-catalogue-item]: #class-catalogue-item
-[class-credential]: #class-credential
-[class-device]: #class-device
-[class-location]: #class-location
-[class-purchase]: #class-purchase
-[class-storage-constraint]: #class-storage-constraint
-[class-subscription]: #class-subscription
-[class-time-limited-playback]: #class-time-limited-playback
-[filter-syntax]: #filter-syntax
-[m-delete]: #m-delete
-[multivalue-operators]: #multivalue-operators
-[usage-application]: #usage-application
-[usage-bookmark]: #usage-bookmark
-[usage-catalogue_item]: #usage-catalogue_item
-[usage-credential]: #usage-credential
-[usage-devices]: #usage-devices
-[usage-history-telecasts]: #usage-history-telecasts
-[usage-location]: #usage-location
-[usage-purchases]: #usage-purchases
-[usage-storage-constraint]: #usage-storage-constraint
-[usage-subscription]: #usage-subscription
