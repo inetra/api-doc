@@ -28,7 +28,7 @@ status: в разработке
 
 Запрос:
 
-	GET /userdata/1/peers/push/history?method=list&format=json&quantity=50
+	GET /userdata/1/peerstv/push/history?method=list&format=json&quantity=50
 
  параметр   | описание                                     | возможные значения          | обязательный
 ------------|----------------------------------------------|-----------------------------|-------------
@@ -108,4 +108,4 @@ status: в разработке
 Начальная версия (PTV-2436).
 
 - описано получение истории push–уведомлений через Userdata API
-  (метод `list`, путь `peers/push/history`).
+  (метод `list`, путь `peerstv/push/history`).
