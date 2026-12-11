@@ -32,6 +32,7 @@
 - [Конвертация из Google Protocol Buffers в JSON](protocol-json.md)
 - [Purchases](purchases.md)
 - [Дополнительная информация в push–уведомлениях](push-extra-data.md)
+- [Push Notifications API — история уведомлений](push-notifications.md)
 - [Radio](radio.md)
 - [Registry API](registry.md)
 - [Tags](tags.md)
