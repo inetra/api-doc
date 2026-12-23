@@ -173,7 +173,7 @@ status: согласован
 `resolution`        |`строка`| отсутствует  | Идентифицирует разрешение источника
 `aspect-ratio`      |`строка`| отсутствует  | Соотношение сторон кадра
 `crop`              |`строка`| отсутствует  | Кадрирование изображения
-`prefer-hlsjs`      |`булев` | `false`      | Значение `true` разрешает [коррекцию эфира через hls.js](iptv.md#prefer-hlsjs) для этого источника. LG webOS — с `aspect-ratio`, Samsung Tizen — с `crop`, Hisense VIDAA — с вертикальным `crop` без `aspect-ratio`. Требуется CORS. В разработке.
+`prefer-hlsjs`      |`булев` | `false`      | В Peers.TV для Smart TV 26.12.3 значение `true` разрешает [коррекцию эфира через hls.js](iptv.md#prefer-hlsjs) для этого источника. LG webOS — с `aspect-ratio`, Samsung Tizen — с `crop`, Hisense VIDAA — с вертикальным `crop` без `aspect-ratio`. Требуется CORS.
 `has-timeshift`     |`булев` | `false`      | Признак наличия поддержки [технологии Timeshift][timeshift-anchor]
 `access`            |`строка`| `allowed`    | Наличие доступа к источнику вещания канала
 `pending-till`      |`число` | отсутствует  | Время планируемого появления доступа к вещанию канала у абонента
